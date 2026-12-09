@@ -70,7 +70,7 @@ def findPreviousReleaseCommit() {
 }
 
 def minecraftTargets() {
-    return ['1.19.2', '1.20.1', '1.21.1', '1.21.11', '26.1.2', '26.2', '26.3']
+    return ['1.19.2', '1.20.1', '1.21.1', '1.21.11', '26.1.2', '26.2', '26.3', '26.4']
 }
 
 def minecraftLoaders(String target) {

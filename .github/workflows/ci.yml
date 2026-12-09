@@ -64,6 +64,9 @@ jobs:
           - minecraft: '26.3'
             java: 25
             modloaders: [fabric, neoforge]
+          - minecraft: '26.4'
+            java: 25
+            modloaders: [fabric, neoforge]
 
     steps:
       - uses: actions/checkout@v7

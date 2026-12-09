@@ -8,7 +8,7 @@ The default Minecraft target is 1.21.1. Select another with `-PminecraftVersion`
 
 ```sh
 ./gradlew build
-./gradlew -PminecraftVersion=26.3 build
+./gradlew -PminecraftVersion=26.4 build
 ```
 
 Jars are written to `<module>/build/<minecraft>/libs/`. `build` runs the unit
