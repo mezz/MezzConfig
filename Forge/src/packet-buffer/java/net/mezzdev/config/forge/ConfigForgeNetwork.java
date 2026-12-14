@@ -19,11 +19,12 @@ public final class ConfigForgeNetwork {
 	private final SimpleChannel channel;
 
 	public ConfigForgeNetwork() {
+		var acceptsVersion = NetworkRegistry.acceptMissingOr(VERSION);
 		channel = NetworkRegistry.newSimpleChannel(
 			new ResourceLocation(ConfigForge.MOD_ID, "server_config"),
 			() -> VERSION,
-			ConfigForgeNetwork::acceptsVersion,
-			ConfigForgeNetwork::acceptsVersion
+			acceptsVersion,
+			acceptsVersion
 		);
 		channel.messageBuilder(ServerIdentityPayload.class, 0, NetworkDirection.PLAY_TO_CLIENT)
 			.encoder((payload, buffer) -> buffer.writeUUID(payload.serverId()))
@@ -54,9 +55,5 @@ public final class ConfigForgeNetwork {
 		}
 		channel.send(PacketDistributor.PLAYER.with(() -> player), payload);
 		return true;
-	}
-
-	private static boolean acceptsVersion(String version) {
-		return VERSION.equals(version) || NetworkRegistry.ABSENT.equals(version) || NetworkRegistry.ACCEPTVANILLA.equals(version);
 	}
 }
