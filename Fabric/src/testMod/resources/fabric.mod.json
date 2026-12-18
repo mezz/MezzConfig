@@ -21,7 +21,7 @@
   "depends": {
     "fabricloader": "${fabricLoaderVersionRange}",
     "${configModId}": "*",
-    "minecraft": "${minecraftVersion}",
+    "minecraft": "${fabricMinecraftVersionRange}",
     "java": ">=${modJavaVersion}"
   }
 }

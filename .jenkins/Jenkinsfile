@@ -73,6 +73,13 @@ def minecraftTargets() {
     return ['1.19.2', '1.20.1', '1.21.1', '1.21.11', '26.1.2', '26.2', '26.3', '26.4']
 }
 
+def supportedMinecraftVersions() {
+    return minecraftTargets().collectMany { target ->
+        def manifest = readProperties file: "versions/${target}.properties"
+        [target] + (manifest.additionalMinecraftVersions?.tokenize(',') ?: [])
+    }
+}
+
 def minecraftLoaders(String target) {
     def manifest = readProperties file: "versions/${target}.properties"
     return manifest.loaders.split(',').toList()
@@ -293,7 +300,7 @@ pipeline {
                             baseCommit: baseCommit,
                             headCommit: env.GIT_COMMIT,
                             releaseLinks: releaseMetadata.releaseLinks,
-                            minecraftVersions: minecraftTargets(),
+                            minecraftVersions: supportedMinecraftVersions(),
                             modLoaders: releaseMetadata.modLoaders
                         )
                     } else {

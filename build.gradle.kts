@@ -55,7 +55,10 @@ val neoforgeVersionRange = findProperty("neoforgeVersionRange")?.toString().orEm
 val neoforgeLoaderVersionRange = findProperty("neoforgeLoaderVersionRange")?.toString().orEmpty()
 val neoforgeTestModId: String by extra
 val minecraftVersion: String by extra
-val minecraftVersionRange: String by extra
+val publishedMinecraftVersions = listOf(minecraftVersion) +
+    findProperty("additionalMinecraftVersions")?.toString()?.split(',').orEmpty()
+val minecraftVersionRange = findProperty("minecraftVersionRange")?.toString() ?: "[$minecraftVersion]"
+val fabricMinecraftVersionRange = findProperty("fabricMinecraftVersionRange")?.toString() ?: minecraftVersion
 val modAuthor: String by extra
 val modDescription: String by extra
 val modGroup: String by extra
@@ -387,7 +390,7 @@ subprojects {
                 accessToken.set(providers.gradleProperty("curseforgeApikey"))
                 changelog.set(changelogHtml.singleFileContents())
                 changelogType.set("html")
-                minecraftVersions.add(minecraftVersion)
+                minecraftVersions.addAll(publishedMinecraftVersions)
                 javaVersions.add(JavaVersion.toVersion(modJavaVersion))
                 clientRequired.set(true)
                 serverRequired.set(true)
@@ -399,7 +402,7 @@ subprojects {
             modrinth {
                 projectId.set(providers.gradleProperty("modrinthId"))
                 accessToken.set(providers.gradleProperty("modrinthToken"))
-                minecraftVersions.add(minecraftVersion)
+                minecraftVersions.addAll(publishedMinecraftVersions)
                 if (loaderName == "Fabric") {
                     requires("fabric-api")
                 }
@@ -515,7 +518,7 @@ subprojects {
             "neoforgeVersionRange" to neoforgeVersionRange,
             "neoforgeLoaderVersionRange" to neoforgeLoaderVersionRange,
             "neoforgeTestModId" to neoforgeTestModId,
-            "minecraftVersion" to minecraftVersion,
+            "fabricMinecraftVersionRange" to fabricMinecraftVersionRange,
             "minecraftVersionRange" to minecraftVersionRange,
             "modAuthor" to modAuthor,
             "modDescription" to modDescription,

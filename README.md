@@ -44,14 +44,14 @@ exact contracts and exceptions.
 ## Supported Minecraft versions
 
 Choose the MezzConfig artifacts that match your mod's Minecraft version and loader.
-Each runtime jar supports its exact Minecraft version.
+Each runtime jar is built for a specific Minecraft version.
 
 | Minecraft | Java | Loaders |
 | --- | --- | --- |
 | 1.19.2, 1.20.1 | 17 | Fabric, Forge |
 | 1.21.1 | 21 | Fabric, Forge, NeoForge |
 | 1.21.11 | 21 | Fabric, NeoForge |
-| 26.1.2, 26.2, 26.3, 26.4 | 25 | Fabric, NeoForge |
+| 26.1.2, 26.2, 26.3, 26.4.x | 25 | Fabric, NeoForge |
 
 ## Contributing
 
