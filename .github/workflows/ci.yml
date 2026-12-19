@@ -51,6 +51,8 @@ jobs:
             modloaders: [fabric, forge]
           - minecraft: 1.21.1
             java: 21
+            # ForgeGradle needs Java 8 to create the smoke test launcher.
+            forgeLauncherJava: 8
             modloaders: [fabric, forge, neoforge]
           - minecraft: 1.21.11
             java: 21
@@ -76,6 +78,7 @@ jobs:
         with:
           distribution: temurin
           java-version: |
+            ${{ matrix.forgeLauncherJava }}
             17
             21
             ${{ matrix.java }}
